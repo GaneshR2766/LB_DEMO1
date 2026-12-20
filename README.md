@@ -1,24 +1,10 @@
-# The Quiet Revenge — Windows Server Desktop Edition
+# The Quiet Revenge — Windows Server Desktop Edition (v3)
 
-A fullscreen, browser-based dramatization of an insider-threat **logic bomb** incident, built for a Cyber Security seminar presentation. It combines the 8-scene storytelling flow (`data.json`) with a realistic, light-grey **Windows Server Desktop** UI (Teams, Helpdesk Portal, Notepad, Task Scheduler, `cmd.exe`).
+A fullscreen, browser-based dramatization of an insider-threat **logic bomb** incident styled as a realistic **Windows Server Desktop**.
 
-**100% safe theatrical simulation.** Nothing in this project touches real files, accounts, or anything outside the browser tab.
-
-## Controls During the Live Demo
-- **Click / Space / → / Enter**: Advance (or fast-forward if a scene is still animating)
-- **←**: Go back one scene
-- **F** or **⛶**: Toggle fullscreen
-- **Taskbar tabs / Desktop icons**: Jump directly to any scene
-
-## Scene Flow
-1. **Title**: Start screen
-2. **Backstory**: Internal Microsoft Teams-style chat
-3. **Access**: Interactive IT Helpdesk login (`arjun.support` / `helpdesk123`) + Ticket `#4471` terminal
-4. **Plant**: Notepad showing `maintenance_cleanup.ps1`
-5. **Waiting**: Windows Task Scheduler 91-day timeline
-6. **Trigger**: Windows System Alert (`menon.ops.Enabled == false`)
-7. **Detonation**: `cmd.exe` simulated file deletion
-8. **Aftermath**: Incident Response Report `#IR-0091` + Key takeaway
+## What changed in v3
+- **Waiting section (Task Scheduler):** Now 100% **manual control**. Use **← Previous Day / Advance Day →** buttons or click any day label (`Day 1` to `Day 91`) to step at your own speaking pace.
+- **Deletion section (File Explorer):** Replaced the terminal table with a realistic **Windows File Explorer** window (`\\OPS-FILE-02\Operations_Share`) where files highlight red and **vanish one by one** until `"This folder is empty."` appears. Includes **Restore Preview** and **Pause / Skip** buttons.
 
 ## Deploying on GitHub Pages
 Upload `index.html`, `style.css`, `script.js`, `data.json`, and `README.md` directly to the root of your GitHub repository, then enable **Settings → Pages → Deploy from a branch (`main` / `root`)**.

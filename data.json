@@ -148,6 +148,14 @@
         "Day 90",
         "Day 91"
       ],
+      "dates": [
+        "2026-12-21",
+        "2027-01-04",
+        "2027-02-04",
+        "2027-03-03",
+        "2027-03-21",
+        "2027-03-22"
+      ],
       "status": [
         "Deployed, unnoticed",
         "Nightly cleanup runs normally",
@@ -169,19 +177,80 @@
       "id": "detonate",
       "type": "detonation",
       "heading": "PAYLOAD EXECUTING",
-      "windowTitle": "C:\\\\Windows\\\\System32\\\\cmd.exe \u2014 OPS-FILE-02",
+      "windowTitle": "\\\\OPS-FILE-02\\Operations_Share \u2014 File Explorer",
       "sub": "Server: OPS-FILE-02",
+      "path": "This PC > OPS-FILE-02 > Operations_Share",
       "files": [
-        "Q3_Board_Report_FINAL.xlsx",
-        "Operations_Master_Plan.docx",
-        "Vendor_Contracts_2026.pdf",
-        "Client_Database_Backup.sql",
-        "Team_Performance_Reviews.xlsx",
-        "Budget_Forecast_2027.xlsx",
-        "Project_Falcon_Specs.docx",
-        "Email_Archive_Menon.pst",
-        "Shared_Drive_Index.db",
-        "Payroll_Processing_Q4.xlsx"
+        {
+          "name": "Q3_Board_Report_FINAL.xlsx",
+          "type": "Excel Worksheet",
+          "size": "4,218 KB",
+          "date": "2026-12-20 18:12",
+          "icon": "\ud83d\udcca"
+        },
+        {
+          "name": "Operations_Master_Plan.docx",
+          "type": "Word Document",
+          "size": "1,840 KB",
+          "date": "2027-01-14 11:05",
+          "icon": "\ud83d\udcd8"
+        },
+        {
+          "name": "Vendor_Contracts_2026.pdf",
+          "type": "PDF Document",
+          "size": "9,112 KB",
+          "date": "2026-11-30 16:40",
+          "icon": "\ud83d\udcd5"
+        },
+        {
+          "name": "Client_Database_Backup.sql",
+          "type": "SQL File",
+          "size": "84,520 KB",
+          "date": "2027-03-21 02:00",
+          "icon": "\ud83d\uddc4\ufe0f"
+        },
+        {
+          "name": "Team_Performance_Reviews.xlsx",
+          "type": "Excel Worksheet",
+          "size": "956 KB",
+          "date": "2027-02-18 14:22",
+          "icon": "\ud83d\udcca"
+        },
+        {
+          "name": "Budget_Forecast_2027.xlsx",
+          "type": "Excel Worksheet",
+          "size": "2,310 KB",
+          "date": "2027-03-01 09:47",
+          "icon": "\ud83d\udcca"
+        },
+        {
+          "name": "Project_Falcon_Specs.docx",
+          "type": "Word Document",
+          "size": "3,604 KB",
+          "date": "2027-02-27 17:15",
+          "icon": "\ud83d\udcd8"
+        },
+        {
+          "name": "Email_Archive_Menon.pst",
+          "type": "Outlook Data File",
+          "size": "142,880 KB",
+          "date": "2027-03-22 08:55",
+          "icon": "\ud83d\udce7"
+        },
+        {
+          "name": "Shared_Drive_Index.db",
+          "type": "Database File",
+          "size": "16,400 KB",
+          "date": "2027-03-22 09:00",
+          "icon": "\u2699\ufe0f"
+        },
+        {
+          "name": "Payroll_Processing_Q4.xlsx",
+          "type": "Excel Worksheet",
+          "size": "1,124 KB",
+          "date": "2027-03-19 19:03",
+          "icon": "\ud83d\udcca"
+        }
       ]
     },
     {

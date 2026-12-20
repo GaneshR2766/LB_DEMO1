@@ -37,7 +37,7 @@ fetch('data.json')
 
 function buildTaskNav() {
   taskNav.innerHTML = '';
-  const labels = ['Start', '1. Backstory', '2. Access', '3. Plant Code', '4. Waiting', '5. Trigger', '6. Execute', '7. Aftermath'];
+  const labels = ['Start', '1. Backstory', '2. Access', '3. Plant Code', '4. Waiting', '5. Trigger', '6. Explorer', '7. Aftermath'];
   DATA.scenes.forEach((s, i) => {
     const btn = document.createElement('button');
     btn.className = 'task-pill';
@@ -347,50 +347,56 @@ function renderCode(scene) {
   after(150, addOne);
 }
 
-/* 5. WAITING (Task Scheduler Timelapse) */
+/* 5. WAITING (MANUAL Task Scheduler Timelapse) */
 function renderTimelapse(scene) {
   stage.innerHTML = `<div class="window">
     ${winHeader(scene.windowTitle || 'Windows Task Scheduler')}
     <div class="win-body">
       <div class="scene-heading">${scene.heading}</div>
-      <div class="scene-sub">${scene.sub}</div>
+      <div class="scene-sub">${scene.sub} — click buttons or timeline labels to step manually</div>
       <div class="timeline-track"><div class="timeline-fill" id="fill"></div></div>
       <div class="timeline-labels" id="labels"></div>
       <div class="day-status" id="day-status"></div>
+      <div class="manual-controls">
+        <button class="win-btn" id="day-prev">← Previous Day</button>
+        <span id="day-counter" style="font-family:Consolas,monospace; font-size:12px; color:#555;"></span>
+        <button class="win-btn primary-btn" id="day-next">Advance Day →</button>
+      </div>
     </div>
-    ${winFooter('Nightly scheduled task — 0 flags raised in 91 days')}
+    ${winFooter('Manual control active — advance at your own speaking pace', 'Trigger Alert →')}
   </div>`;
 
   const labelsEl = document.getElementById('labels');
-  scene.days.forEach(d => {
+  const fill = document.getElementById('fill');
+  const statusEl = document.getElementById('day-status');
+  const dayCounter = document.getElementById('day-counter');
+  const prevBtn = document.getElementById('day-prev');
+  const nextBtn = document.getElementById('day-next');
+
+  let currentStep = 0;
+
+  scene.days.forEach((d, i) => {
     const span = document.createElement('span');
     span.textContent = d;
+    span.onclick = () => showStep(i);
     labelsEl.appendChild(span);
   });
 
-  const fill = document.getElementById('fill');
-  const statusEl = document.getElementById('day-status');
-  animating = true;
-  let idx = 0;
-
-  function step() {
-    if (idx >= scene.days.length) { animating = false; return; }
-    fill.style.width = `${((idx + 1) / scene.days.length) * 100}%`;
-    [...labelsEl.children].forEach((s, i) => s.classList.toggle('active', i === idx));
-    statusEl.innerHTML = `<span class="day-num">${scene.days[idx]}</span>${scene.status[idx]}`;
-    trayDate.textContent = idx === scene.days.length - 1 ? '2027-03-22' : '2026-12-21';
-    idx++;
-    after(1050, step);
+  function showStep(i) {
+    currentStep = Math.max(0, Math.min(scene.days.length - 1, i));
+    fill.style.width = `${((currentStep + 1) / scene.days.length) * 100}%`;
+    [...labelsEl.children].forEach((s, idx) => s.classList.toggle('active', idx === currentStep));
+    const dateStr = scene.dates && scene.dates[currentStep] ? ` (${scene.dates[currentStep]})` : '';
+    statusEl.innerHTML = `<span class="day-num">${scene.days[currentStep]}${dateStr}</span>${scene.status[currentStep]}`;
+    dayCounter.textContent = `Step ${currentStep + 1} of ${scene.days.length}`;
+    if (scene.dates && scene.dates[currentStep]) trayDate.textContent = scene.dates[currentStep];
+    prevBtn.disabled = currentStep === 0;
+    nextBtn.disabled = currentStep === scene.days.length - 1;
   }
 
-  skipCurrent = () => {
-    clearTimers();
-    fill.style.width = '100%';
-    [...labelsEl.children].forEach((s, i) => s.classList.toggle('active', i === scene.days.length - 1));
-    statusEl.innerHTML = `<span class="day-num">${scene.days[scene.days.length - 1]}</span>${scene.status[scene.status.length - 1]}`;
-    animating = false;
-  };
-  after(200, step);
+  prevBtn.onclick = () => showStep(currentStep - 1);
+  nextBtn.onclick = () => showStep(currentStep + 1);
+  showStep(0);
 }
 
 /* 6. TRIGGER (Windows Error Alert Dialog) */
@@ -407,54 +413,118 @@ function renderAlert(scene) {
         </div>
       </div>
     </div>
-    ${winFooter('Trigger evaluated TRUE', 'Run Payload →')}
+    ${winFooter('Trigger evaluated TRUE', 'Open Server Folder →')}
   </div>`;
 }
 
-/* 7. DETONATION (cmd.exe Payload) */
+/* 7. DETONATION (Windows File Explorer — files vanishing one by one) */
 function renderDetonation(scene) {
+  const total = scene.files.length;
   stage.innerHTML = `<div class="window">
-    ${winHeader(scene.windowTitle || 'C:\\Windows\\System32\\cmd.exe', true)}
-    <div class="cmd-body">
-      <div class="deton-counter" id="counter">0 / ${scene.files.length} files deleted</div>
-      <table class="file-table" id="flist"></table>
+    ${winHeader(scene.windowTitle || '\\OPS-FILE-02\Operations_Share — File Explorer')}
+    <div class="explorer-toolbar">
+      <div class="explorer-nav-btns">← → ↑</div>
+      <div class="explorer-path">${scene.path || 'This PC > OPS-FILE-02 > Operations_Share'}</div>
+      <div class="explorer-search">Search Operations_Share</div>
     </div>
-    ${winFooter('Simulated deletion — 0 real files touched', 'View Incident Report →')}
+    <div class="explorer-body">
+      <table class="explorer-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Date modified</th>
+            <th>Type</th>
+            <th style="text-align:right;">Size</th>
+          </tr>
+        </thead>
+        <tbody id="explorer-tbody"></tbody>
+      </table>
+      <div class="empty-folder" id="empty-folder">
+        This folder is empty.
+        <div style="font-size:12px; color:#999; margin-top:6px;">All ${total} files were removed by maintenance_cleanup.ps1 (simulated).</div>
+      </div>
+    </div>
+    <div class="explorer-alert-strip">
+      <span id="exp-status">${total} items remaining — unauthorized deletion in progress...</span>
+      <span style="display:flex; gap:6px;">
+        <button class="win-btn" id="exp-restore" style="padding:2px 10px; font-size:11px;">Restore Preview</button>
+        <button class="win-btn danger-btn" id="exp-step-del" style="padding:2px 10px; font-size:11px;">Pause / Skip</button>
+      </span>
+    </div>
+    ${winFooter('Simulated server share — 0 real files touched', 'View Incident Report →')}
   </div>`;
 
-  const flist = document.getElementById('flist');
-  const counter = document.getElementById('counter');
+  const tbody = document.getElementById('explorer-tbody');
+  const emptyFolder = document.getElementById('empty-folder');
+  const expStatus = document.getElementById('exp-status');
+  const restoreBtn = document.getElementById('exp-restore');
+  const skipBtn = document.getElementById('exp-step-del');
 
-  scene.files.forEach(f => {
-    const tr = document.createElement('tr');
-    tr.className = 'file-row';
-    tr.innerHTML = `<td>${f}</td><td class="status-tag">INTACT</td>`;
-    flist.appendChild(tr);
-  });
+  function populateRows() {
+    tbody.innerHTML = '';
+    emptyFolder.classList.remove('show');
+    scene.files.forEach(f => {
+      const name = typeof f === 'string' ? f : f.name;
+      const type = typeof f === 'string' ? 'File' : f.type;
+      const size = typeof f === 'string' ? '—' : f.size;
+      const date = typeof f === 'string' ? '2027-03-22' : f.date;
+      const icon = typeof f === 'string' ? '📄' : f.icon;
 
-  animating = true;
+      const tr = document.createElement('tr');
+      tr.className = 'explorer-row';
+      tr.innerHTML = `<td>${icon} &nbsp;${escapeHtml(name)}</td><td style="color:#555;">${date}</td><td style="color:#555;">${type}</td><td style="text-align:right; color:#555;">${size}</td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
   let idx = 0;
 
-  function step() {
-    if (idx >= scene.files.length) { animating = false; return; }
-    const row = flist.children[idx];
-    row.classList.add('deleted');
-    row.querySelector('.status-tag').textContent = 'DELETED';
-    counter.textContent = `${idx + 1} / ${scene.files.length} files deleted`;
-    idx++;
-    after(320, step);
+  function runDeletion() {
+    animating = true;
+    idx = 0;
+    expStatus.textContent = `${total} items remaining — unauthorized deletion in progress...`;
+
+    function vanishNext() {
+      if (idx >= total) {
+        animating = false;
+        emptyFolder.classList.add('show');
+        expStatus.textContent = `0 items — all ${total} files missing from \\OPS-FILE-02\Operations_Share`;
+        return;
+      }
+      const row = tbody.children[idx];
+      const fName = typeof scene.files[idx] === 'string' ? scene.files[idx] : scene.files[idx].name;
+      row.classList.add('deleting');
+      expStatus.textContent = `Deleting: ${fName} (${total - idx - 1} remaining)...`;
+
+      after(420, () => {
+        row.classList.add('vanished');
+        after(300, () => {
+          row.classList.add('gone');
+          idx++;
+          vanishNext();
+        });
+      });
+    }
+    after(500, vanishNext);
   }
 
   skipCurrent = () => {
     clearTimers();
-    [...flist.children].forEach(row => {
-      row.classList.add('deleted');
-      row.querySelector('.status-tag').textContent = 'DELETED';
-    });
-    counter.textContent = `${scene.files.length} / ${scene.files.length} files deleted`;
+    [...tbody.children].forEach(r => r.classList.add('gone'));
+    emptyFolder.classList.add('show');
+    expStatus.textContent = `0 items — all ${total} files missing from \\OPS-FILE-02\Operations_Share`;
     animating = false;
   };
-  after(250, step);
+
+  skipBtn.onclick = skipCurrent;
+  restoreBtn.onclick = () => {
+    clearTimers();
+    populateRows();
+    runDeletion();
+  };
+
+  populateRows();
+  runDeletion();
 }
 
 /* 8. AFTERMATH (Incident Report) */
@@ -480,7 +550,6 @@ function renderAftermath(scene) {
     pointsEl.appendChild(li);
   });
 
-  // Override Next button on final scene to restart
   const nextBtn = stage.querySelector('.dialog-footer .primary-btn');
   if (nextBtn) nextBtn.onclick = () => jumpToScene(0);
 }
