@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPS-FILE-02 — The Quiet Revenge (Logic Bomb Simulation)</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="desktop">
+    <!-- Subtle Desktop Icons -->
+    <div class="desktop-icons">
+      <div class="desk-icon" onclick="jumpToScene(1)">
+        <div class="icon-box">💬</div>
+        <span>Teams Chat</span>
+      </div>
+      <div class="desk-icon" onclick="jumpToScene(2)">
+        <div class="icon-box">🌐</div>
+        <span>Helpdesk</span>
+      </div>
+      <div class="desk-icon" onclick="jumpToScene(3)">
+        <div class="icon-box">📄</div>
+        <span>cleanup.ps1</span>
+      </div>
+      <div class="desk-icon" onclick="jumpToScene(4)">
+        <div class="icon-box">🕒</div>
+        <span>Scheduler</span>
+      </div>
+      <div class="desk-icon" onclick="jumpToScene(6)">
+        <div class="icon-box icon-cmd">&gt;_</div>
+        <span>cmd.exe</span>
+      </div>
+      <div class="desk-icon" onclick="jumpToScene(7)">
+        <div class="icon-box">📋</div>
+        <span>IR-0091</span>
+      </div>
+    </div>
+
+    <!-- Active Window Stage -->
+    <div id="stage"></div>
+  </div>
+
+  <!-- Windows Taskbar -->
+  <div class="taskbar">
+    <div class="taskbar-left">
+      <button class="start-btn" onclick="jumpToScene(0)" title="Restart Simulation">⊞ Start</button>
+      <div class="task-nav" id="task-nav"></div>
+    </div>
+    <div class="taskbar-right">
+      <span id="scene-counter">1 / 8</span>
+      <span class="hint-pill">SPACE / →</span>
+      <button class="tray-btn" id="fullscreen-btn" title="Toggle Fullscreen (F)">⛶</button>
+      <div class="tray-clock">
+        <div id="tray-time">09:14</div>
+        <div id="tray-date">2026-12-21</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

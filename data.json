@@ -1,0 +1,203 @@
+{
+  "meta": {
+    "title": "THE QUIET REVENGE",
+    "subtitle": "A dramatized cyber security incident \u2014 inspired by real insider-threat cases",
+    "disclaimer": "All names, dialogue and code shown are fictional and for educational demonstration only."
+  },
+  "characters": {
+    "employee": {
+      "name": "Arjun",
+      "role": "IT Support Engineer",
+      "username": "arjun.support"
+    },
+    "manager": {
+      "name": "Mr. Menon",
+      "role": "Senior Manager, Operations",
+      "username": "menon.ops"
+    }
+  },
+  "scenes": [
+    {
+      "id": "title",
+      "type": "title"
+    },
+    {
+      "id": "backstory",
+      "type": "chat",
+      "heading": "6 MONTHS EARLIER",
+      "sub": "Internal messages \u2014 Operations Team",
+      "windowTitle": "Microsoft Teams \u2014 Operations Team",
+      "messages": [
+        {
+          "from": "manager",
+          "text": "Arjun, finish my quarterly report tonight. I have a dinner."
+        },
+        {
+          "from": "employee",
+          "text": "Sir, this is the 4th report this month. It's not really my task."
+        },
+        {
+          "from": "manager",
+          "text": "Just get it done. That's why you're here."
+        },
+        {
+          "from": "system",
+          "text": "11:48 PM \u2014 report submitted under Mr. Menon's name."
+        },
+        {
+          "from": "manager",
+          "text": "Great work team, proud of what WE delivered this quarter."
+        },
+        {
+          "from": "system",
+          "text": "3 weeks later \u2014 HR: Layoff shortlist circulated"
+        },
+        {
+          "from": "manager",
+          "text": "Recommending Arjun for the Q3 headcount reduction. Low visibility, replaceable."
+        }
+      ]
+    },
+    {
+      "id": "access",
+      "type": "terminal",
+      "heading": "THAT FRIDAY",
+      "sub": "IT Helpdesk Ticket #4471 \u2014 Password reset request",
+      "windowTitle": "IT Helpdesk & Active Directory Portal \u2014 Microsoft Edge",
+      "url": "https://intranet.ops.local/helpdesk/TCKT-4471",
+      "loginUser": "arjun.support",
+      "loginPass": "helpdesk123",
+      "lines": [
+        {
+          "type": "prompt",
+          "text": "ticket-system > open TCKT-4471"
+        },
+        {
+          "type": "output",
+          "text": "Requested by: M. Menon (Senior Manager)"
+        },
+        {
+          "type": "output",
+          "text": "Issue: Account locked out \u2014 needs reset before Monday board meeting"
+        },
+        {
+          "type": "output",
+          "text": "Assigned to: Arjun (IT Support)"
+        },
+        {
+          "type": "prompt",
+          "text": "arjun@support:~$ reset-credentials --user menon.ops"
+        },
+        {
+          "type": "output",
+          "text": "Verifying helpdesk authorization ... OK"
+        },
+        {
+          "type": "output",
+          "text": "Password reset issued. Access confirmed.",
+          "class": "ok"
+        },
+        {
+          "type": "note",
+          "text": "This is routine, authorized IT work. Nothing about this step is a hack \u2014 Arjun already has the access his job requires."
+        }
+      ]
+    },
+    {
+      "id": "plant",
+      "type": "code",
+      "heading": "THAT NIGHT",
+      "sub": "maintenance_cleanup.ps1 \u2014 saved to the nightly scheduled-tasks folder",
+      "windowTitle": "maintenance_cleanup.ps1 \u2014 Notepad",
+      "filePath": "C:\\\\Server\\\\Scripts\\\\maintenance_cleanup.ps1",
+      "code": [
+        "# Routine maintenance script \u2014 runs nightly at 2:00 AM",
+        "# Author: IT Support | Scope: temp file cleanup",
+        "",
+        "$target = \"menon.ops\"",
+        "",
+        "function Check-TriggerCondition {",
+        "    $account = Get-ADUser -Identity $target",
+        "    return ($account.Enabled -eq $false)",
+        "}",
+        "",
+        "while ($true) {",
+        "    Clear-TempFiles        # looks like normal cleanup",
+        "",
+        "    if (Check-TriggerCondition) {",
+        "        # --- hidden payload ---",
+        "        Invoke-PayloadSequence",
+        "    }",
+        "",
+        "    Start-Sleep -Hours 24",
+        "}"
+      ],
+      "note": "Modeled on real insider-threat cases: a script sits in a routine maintenance folder set for automatic execution, silently checking whether a target Active Directory account has been disabled."
+    },
+    {
+      "id": "waiting",
+      "type": "timelapse",
+      "heading": "THE SCRIPT WAITS",
+      "sub": "Hidden inside routine maintenance \u2014 nobody reviews it",
+      "windowTitle": "Windows Task Scheduler \u2014 OPS-FILE-02",
+      "days": [
+        "Day 1",
+        "Day 14",
+        "Day 45",
+        "Day 72",
+        "Day 90",
+        "Day 91"
+      ],
+      "status": [
+        "Deployed, unnoticed",
+        "Nightly cleanup runs normally",
+        "Quarterly review \u2014 script not flagged",
+        "Mr. Menon finalizes the layoff list",
+        "Arjun is let go \u2014 his own access is revoked that evening",
+        "Monday, 9:14 AM \u2014 HR disables Mr. Menon's account for a routine role change"
+      ]
+    },
+    {
+      "id": "trigger",
+      "type": "alert",
+      "heading": "CONDITION MET",
+      "windowTitle": "System Alert \u2014 OPS-FILE-02",
+      "message": "menon.ops.Enabled == false",
+      "sub": "The script that waited 91 days just got its answer."
+    },
+    {
+      "id": "detonate",
+      "type": "detonation",
+      "heading": "PAYLOAD EXECUTING",
+      "windowTitle": "C:\\\\Windows\\\\System32\\\\cmd.exe \u2014 OPS-FILE-02",
+      "sub": "Server: OPS-FILE-02",
+      "files": [
+        "Q3_Board_Report_FINAL.xlsx",
+        "Operations_Master_Plan.docx",
+        "Vendor_Contracts_2026.pdf",
+        "Client_Database_Backup.sql",
+        "Team_Performance_Reviews.xlsx",
+        "Budget_Forecast_2027.xlsx",
+        "Project_Falcon_Specs.docx",
+        "Email_Archive_Menon.pst",
+        "Shared_Drive_Index.db",
+        "Payroll_Processing_Q4.xlsx"
+      ]
+    },
+    {
+      "id": "aftermath",
+      "type": "aftermath",
+      "heading": "3 DAYS LATER",
+      "windowTitle": "Incident Response Report \u2014 Case #IR-0091",
+      "sub": "Incident Response Report \u2014 Case #IR-0091",
+      "points": [
+        "Forensics trace the script to the nightly maintenance folder",
+        "Scheduled task was last modified by Arjun's helpdesk account",
+        "Arjun is arrested and charged under the IT Act / Computer Fraud statutes",
+        "Mr. Menon keeps his job. The company absorbs ~$180,000 in recovery costs",
+        "No one asked why the same person had been filing reports, fixing accounts, and getting flagged for layoff \u2014 all at once"
+      ],
+      "lesson": "A logic bomb isn't a hacker in a hoodie. It's trusted access, left unreviewed, meeting a human being who'd been pushed too far. Defense isn't just firewalls \u2014 it's code review, least-privilege access, and not loading all the risk onto whoever has the least power to say no."
+    }
+  ]
+}
